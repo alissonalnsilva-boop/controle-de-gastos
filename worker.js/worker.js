@@ -1,15 +1,7 @@
-const collections = ["categories", "expenses", "incomes", "investments"];
 const encoder = new TextEncoder();
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-async function authorized(request, secret) {
-  const supplied = request.headers.get("Authorization") || "";
-  const digest = value => crypto.subtle.digest("SHA-256", encoder.encode(value));
-  const [actual, expected] = await Promise.all([digest(supplied), digest("Bearer " + secret)]);
-  return crypto.subtle.timingSafeEqual(actual, expected);
 }
 
 async function revision(payload) {
@@ -18,13 +10,19 @@ async function revision(payload) {
 }
 
 function validState(state) {
-  return state && collections.every(key => Array.isArray(state[key]) &&
-    state[key].every(row => row && ["number", "string"].includes(typeof row.id)));
+  const text = value => typeof value === "string";
+  const amount = value => Number.isFinite(value) && value >= 0;
+  const transaction = row => text(row.description) && amount(row.value) &&
+    text(row.date) && /^\d{4}-\d{2}-\d{2}$/.test(row.date);
+  const rows = (key, valid) => Array.isArray(state[key]) && state[key].every(row =>
+    row && (Number.isFinite(row.id) || (text(row.id) && row.id.length > 0)) && valid(row));
+  return state && rows("categories", row => text(row.name) && amount(row.limit)) &&
+    rows("expenses", row => transaction(row) && text(row.category)) &&
+    rows("incomes", transaction) && rows("investments", transaction);
 }
 
 async function handleState(request, env) {
-  if (!env.DB || !env.SYNC_KEY) return json({ error: "Sincronização indisponível." }, 503);
-  if (!(await authorized(request, env.SYNC_KEY))) return json({ error: "Chave inválida." }, 401);
+  if (!env.DB) return json({ error: "Sincronização indisponível." }, 503);
 
   const read = () => env.DB.prepare("SELECT payload FROM app_state WHERE id = 1").first();
   if (request.method === "GET") {
@@ -33,6 +31,12 @@ async function handleState(request, env) {
       { state: null, revision: null });
   }
   if (request.method !== "PUT") return json({ error: "Método não permitido." }, 405);
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) {
+    return json({ error: "Origem não permitida." }, 403);
+  }
+  const contentType = request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") return json({ error: "Envie dados em JSON." }, 415);
 
   const bodyText = await request.text();
   if (bodyText.length > 2_000_000) return json({ error: "Dados muito grandes." }, 413);

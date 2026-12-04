@@ -1,5 +1,5 @@
-const CACHE_NAME = 'controle-gastos-v7';
-const APP_FILES = ['./', './index.html', './app.webmanifest', './icon.svg', './sync.js', './telegram-bridge.js'];
+const CACHE_NAME = 'controle-gastos-v8';
+const APP_FILES = ['./', './index.html', './app.webmanifest', './icon.svg', './sync.js?v=2', './telegram-bridge.js'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
   self.skipWaiting();

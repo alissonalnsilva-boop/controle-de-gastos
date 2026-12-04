@@ -41,8 +41,6 @@ function hasHistory(state) {
 
 export function connectSync({ read, update, status }) {
   const storageKey = "controle-de-gastos-sync";
-  const tokenKey = "controle-de-gastos-sync-key";
-  let key = sessionStorage.getItem(tokenKey) || "";
   let saved;
   try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
   let base = saved?.base;
@@ -57,25 +55,20 @@ export function connectSync({ read, update, status }) {
   }
 
   async function request(method, data) {
-    const headers = { Authorization: "Bearer " + key };
-    if (data) headers["Content-Type"] = "application/json";
     return fetch("/api/state", {
-      method, headers, cache: "no-store", body: data ? JSON.stringify(data) : undefined,
+      method,
+      headers: data ? { "Content-Type": "application/json" } : undefined,
+      cache: "no-store",
+      body: data ? JSON.stringify(data) : undefined,
     });
   }
 
   async function refresh() {
-    if (!key || running) return;
+    if (running) return;
     running = true;
     try {
       for (let attempt = 0; attempt < 4; attempt++) {
         const response = await request("GET");
-        if (response.status === 401) {
-          key = "";
-          sessionStorage.removeItem(tokenKey);
-          status("Chave de sincronização inválida.");
-          return;
-        }
         if (!response.ok) throw new Error("GET " + response.status);
         const { state: remote, revision } = await response.json();
         const local = structuredClone(read());
@@ -120,13 +113,6 @@ export function connectSync({ read, update, status }) {
   void refresh();
 
   return {
-    enter(value) {
-      if (running) return;
-      key = value.trim();
-      sessionStorage.setItem(tokenKey, key);
-      status("Conectando à sincronização…");
-      void refresh();
-    },
     save() {
       cache();
       void refresh();

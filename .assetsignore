@@ -7,3 +7,5 @@ migrations/
 telegram-service.ps1
 iniciar-telegram.ps1
 
+
+dados-*.json

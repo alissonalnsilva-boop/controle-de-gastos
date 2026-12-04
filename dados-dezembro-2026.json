@@ -1,0 +1,39 @@
+{
+  "mes_referencia": "2026-12",
+  "moeda": "BRL",
+  "despesas": [
+    {"descricao":"Tauste","categoria":"Supermercado","data":"2026-12-03","valor_centavos":5621},
+    {"descricao":"Gasolina carro Movida","categoria":"Lazer / Passeio","data":"2026-12-03","valor_centavos":9700},
+    {"descricao":"Café em SP","categoria":"Restaurante","data":"2026-12-03","valor_centavos":4070},
+    {"descricao":"Almoço em SP","categoria":"Restaurante","data":"2026-12-03","valor_centavos":8720},
+    {"descricao":"Sorvete de limão em SP","categoria":"Lazer / Passeio","data":"2026-12-03","valor_centavos":3100},
+    {"descricao":"Tauste","categoria":"Supermercado","data":"2026-12-03","valor_centavos":2500},
+    {"descricao":"Vidraçaria","categoria":"Gastos não previstos","data":"2026-12-03","valor_centavos":30000},
+    {"descricao":"Gás","categoria":"Moradia","data":"2026-12-02","valor_centavos":4119},
+    {"descricao":"Pix para a Mônica","categoria":"Gastos não previstos","data":"2026-12-02","valor_centavos":18800},
+    {"descricao":"Prestação Apartamento","categoria":"Moradia","data":"2026-12-02","valor_centavos":165000},
+    {"descricao":"Condomínio","categoria":"Moradia","data":"2026-12-02","valor_centavos":113500},
+    {"descricao":"Corte de cabelo Alisson","categoria":"Beleza","data":"2026-12-02","valor_centavos":4500},
+    {"descricao":"Saco de Lixo Azul","categoria":"Supermercado","data":"2026-12-02","valor_centavos":3290},
+    {"descricao":"Movida","categoria":"Lazer / Passeio","data":"2026-12-02","valor_centavos":56382},
+    {"descricao":"Gasolina Carro Pai","categoria":"Transporte","data":"2026-12-01","valor_centavos":690},
+    {"descricao":"Pag Menos","categoria":"Medicamentos","data":"2026-12-01","valor_centavos":6599},
+    {"descricao":"Pag Menos","categoria":"Medicamentos","data":"2026-12-01","valor_centavos":11357},
+    {"descricao":"Marmitex Serranos","categoria":"Supermercado","data":"2026-12-01","valor_centavos":5300},
+    {"descricao":"Óculos Andrea","categoria":"Gastos não previstos","data":"2026-12-01","valor_centavos":10399},
+    {"descricao":"Mercado Tauste","categoria":"Supermercado","data":"2026-12-01","valor_centavos":10086}
+  ],
+  "receitas":[{"descricao":"Entrada Dezembro","data":"2026-12-02","valor_centavos":800000}],
+  "limites_categoria":[
+    {"categoria":"Academia","limite_centavos":18000},
+    {"categoria":"Beleza","limite_centavos":25000},
+    {"categoria":"Gastos não previstos","limite_centavos":50000},
+    {"categoria":"Lazer / Passeio","limite_centavos":30000},
+    {"categoria":"Medicamentos","limite_centavos":33000},
+    {"categoria":"Moradia","limite_centavos":330000},
+    {"categoria":"Restaurante","limite_centavos":30000},
+    {"categoria":"Supermercado","limite_centavos":150000},
+    {"categoria":"Transporte","limite_centavos":20000}
+  ],
+  "investimentos_aportes":[{"descricao_destino":"Compra de Bitcoin no Nubank","data":"2026-12-03","valor_centavos":35000}]
+}

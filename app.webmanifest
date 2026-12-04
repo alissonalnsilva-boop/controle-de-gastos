@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Controle de gastos",
+  "short_name": "Gastos",
+  "description": "Controle mensal de gastos, receitas e limites por categoria.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#176b50",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

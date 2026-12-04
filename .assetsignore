@@ -1,0 +1,9 @@
+AGENTS.md
+CLOUDFLARE.md
+wrangler.jsonc
+worker.js/
+functions/
+migrations/
+telegram-service.ps1
+iniciar-telegram.ps1
+

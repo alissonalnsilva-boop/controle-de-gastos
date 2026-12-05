@@ -142,12 +142,11 @@ async function passwordMatches(candidate, expected) {
 function sameOriginPost(request) {
   const origin = request.headers.get("Origin");
   const requestUrl = new URL(request.url);
-  const host = request.headers.get("Host") || requestUrl.host;
   let originMatchesHost = !origin;
   if (origin) {
     try {
       const originUrl = new URL(origin);
-      originMatchesHost = origin === originUrl.origin && originUrl.host.toLowerCase() === host.toLowerCase() &&
+      originMatchesHost = origin === originUrl.origin && originUrl.host.toLowerCase() === requestUrl.host.toLowerCase() &&
         (originUrl.protocol === "https:" || originUrl.protocol === requestUrl.protocol);
     } catch {
       originMatchesHost = false;

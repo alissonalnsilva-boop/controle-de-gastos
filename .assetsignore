@@ -1,7 +1,12 @@
 AGENTS.md
 .git/
+.gitignore
 .agents/
 .wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
 CLOUDFLARE.md
 wrangler.jsonc
 worker.js/

@@ -1,21 +1,36 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "controle-de-gastos",
-  "main": "./worker.js/worker.js",
-  "compatibility_date": "2026-12-04",
-  "assets": {
-    "directory": "./",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api", "/api/*"]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "controle-de-gastos-db",
-      "database_id": "903802b5-b3ef-4aa6-b8bc-e1ba861288c1",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "observability": { "enabled": true }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "controle-de-gastos",
+	"main": "./worker.js/worker.js",
+	"compatibility_date": "2026-12-04",
+	"env": {
+		"staging": {
+			"name": "controle-de-gastos-staging"
+		}
+	},
+	"assets": {
+		"directory": "./",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api",
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "controle-de-gastos-db",
+			"database_id": "903802b5-b3ef-4aa6-b8bc-e1ba861288c1",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "controle_de_gastos_db_staging",
+			"database_name": "controle-de-gastos-db-staging",
+			"database_id": "d9cc4329-a4d0-4126-84a0-9713c3348b32",
+			"remote": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
 }
-

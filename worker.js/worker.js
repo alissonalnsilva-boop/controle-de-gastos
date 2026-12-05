@@ -140,6 +140,10 @@ async function passwordMatches(candidate, expected) {
 }
 
 function sameOriginPost(request) {
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
+  if (fetchSite === "cross-site") return false;
+  if (fetchSite === "same-origin") return true;
+
   const origin = request.headers.get("Origin");
   const requestUrl = new URL(request.url);
   let originMatchesHost = !origin;

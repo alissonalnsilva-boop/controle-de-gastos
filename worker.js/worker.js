@@ -141,7 +141,19 @@ async function passwordMatches(candidate, expected) {
 
 function sameOriginPost(request) {
   const origin = request.headers.get("Origin");
-  return (!origin || origin === new URL(request.url).origin) && request.headers.get("Sec-Fetch-Site") !== "cross-site";
+  const requestUrl = new URL(request.url);
+  const host = request.headers.get("Host") || requestUrl.host;
+  let originMatchesHost = !origin;
+  if (origin) {
+    try {
+      const originUrl = new URL(origin);
+      originMatchesHost = origin === originUrl.origin && originUrl.host.toLowerCase() === host.toLowerCase() &&
+        (originUrl.protocol === "https:" || originUrl.protocol === requestUrl.protocol);
+    } catch {
+      originMatchesHost = false;
+    }
+  }
+  return originMatchesHost && request.headers.get("Sec-Fetch-Site") !== "cross-site";
 }
 
 async function handleLogin(request, env, url) {
